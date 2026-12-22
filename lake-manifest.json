@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "covering_array_weighted_pairs",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

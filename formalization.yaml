@@ -1,0 +1,197 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A two-thirds power lower bound for strength-two covering arrays"
+  description: >-
+    A covering array of strength two is a table with N rows, k ≥ 2 columns and v
+    symbols in which every two distinct columns show every ordered pair of
+    symbols, so N = v² + E with E ≥ 0. Rows may repeat, and nothing is assumed
+    about how often each symbol occurs. For k = v + 2 columns we prove E³ ≥ v²
+    for every v ≥ 5, that is CAN(2, v+2, v) ≥ v² + ⌈v^(2/3)⌉. We also prove
+    E³ + 10vE ≥ 4v² for every v ≥ 4, and that the limit inferior of
+    (CAN(2, v+2, v) − v²)/v^(2/3) is at least the cube root of 4. These bounds
+    follow from an inequality between N, k and v that holds for any number k ≥ 2
+    of columns whenever k(v−1) − (N−1) ≥ 2. The proof charges each row for the
+    repeated pairs it contains. Earlier bounds for all covering arrays with
+    k ≥ v + 2 columns are v² + 3 for v ≥ 4 (Stevens, Moura and Mendelsohn, 1998)
+    and v² + ⌊√(2v)⌋ for v ≥ 3 (Smolen, 2026). The conjecture that v² + v − 1
+    rows are always needed at v + 2 columns remains open.
+  authors: ["Christopher Nelson"]
+  responsible_maintainers: ["Christopher Nelson"]
+  license: "MIT"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B15", "05B40"]
+
+sources:
+  - title: "A weighted count of repeated pairs in strength-two covering arrays"
+    type: other
+    id: "https://github.com/cbnnexus/covering-array-excess/blob/a6100e1c5d5195e6b14f92c340d28fc4cc8363c7/weighted-pairs/Proof.md"
+    location: "Proof.md, inequalities (1) and (2) and the limit stated after them, with the Lean files WeightedPairs.lean and Cube.lean in the same folder"
+    relationship: formalizes
+    note: >-
+      The first public presentation of these results, released by the same
+      project on 18 December 2026 as a written proof together with its Lean
+      proof. This package is that Lean proof, joined into one file for Lean's
+      module system, with four theorems renamed.
+  - title: "Lower bounds for transversal covers"
+    authors: ["Brett Stevens", "Lucia Moura", "Eric Mendelsohn"]
+    type: paper
+    id: "https://doi.org/10.1023/A:1008329410829"
+    location: "Designs, Codes and Cryptography 15 (1998), 279-299, Theorem 6"
+    relationship: background
+    note: "The bound v² + 3 for k ≥ v + 2 columns and v ≥ 4."
+  - title: "On the structure of small strength-2 covering arrays"
+    authors:
+      - "Janne I. Kokkala"
+      - "Karen Meagher"
+      - "Reza Naserasr"
+      - "Kari J. Nurmela"
+      - "Patric R. J. Östergård"
+      - "Brett Stevens"
+    type: paper
+    id: "https://doi.org/10.1002/jcd.21671"
+    location: "Journal of Combinatorial Designs 28 (2020), 5-24, Theorem 1 and Corollary 2; arXiv:1901.03594v2"
+    relationship: background
+    note: >-
+      Counts agreements between rows of uniform arrays, in which every symbol
+      occurs as equally often as possible, and obtains v² + v − 1 for them at
+      v + 2 columns. Records that the same bound for all covering arrays was
+      conjectured in Stevens's 1998 thesis.
+  - title: "New lower bounds for strength-two covering arrays"
+    authors: ["Christopher Smolen"]
+    type: paper
+    id: "https://doi.org/10.5281/zenodo.25365760"
+    relationship: background
+    note: >-
+      Extends the count of agreements to all covering arrays in a general
+      inequality (Theorem 1) and derives v² + ⌊√(2v)⌋ for k ≥ v + 2 columns and
+      v ≥ 3. At k = v + 2 the inequality itself gives the formula or one row
+      more. There the bound E³ ≥ v² of this package is larger than both for
+      every v ≥ 6 except v = 8, and equal to both at v = 5 and v = 8. A separate
+      computation in the paper gives 54 rows for v = 7 and k ≥ 9. At k = 9 that
+      is one row above the 53 given by weighted_pairs.
+
+related_formalizations:
+  - id: "https://github.com/cbnnexus/covering-array-excess"
+    relationship: builds-on
+    note: >-
+      Same project and maintainer; the first source above is in its folder
+      weighted-pairs. The definition and the counting lemmas through sum_rowH_le
+      come from its Solution.lean at commit 2e7693f, which proves E³ ≥ v² for
+      v ≥ 134 and a lower bound of 4/3 on the limit inferior of E/v^(2/3), both
+      at v + 2 columns. The rest of Solution.lean here is the text of
+      weighted-pairs/WeightedPairs.lean and weighted-pairs/Cube.lean at commit
+      a6100e1. A later folder, divergence, proves
+      that E/v^(2/3) tends to infinity at v + 2 columns, with an explicit bound
+      that starts at log₂ v ≥ 1000^500. That result is not part of this package.
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-12-08-000038&version=1"
+    relationship: independent
+    note: "Justus Jeserigk's lower bounds for strength three and more. No strength-two result, and no code is shared."
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000041&version=1"
+    relationship: independent
+    note: "Jason He's lower bounds for strength three and more, also with weights. No strength-two result, and no code is shared."
+
+status:
+  scope: >-
+    Formalized are the general inequality weighted_pairs and, for v + 2 columns,
+    the bounds cubic_bound, two_thirds_bound and liminf_bound, all in natural
+    numbers. The restatements with roots and limits, the numerical values of the
+    general inequality in the README table, and the comparison with earlier
+    bounds are not formalized in this package.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "CoveringArrayLowerBound.weighted_pairs"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "CoveringArrayLowerBound.cubic_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "CoveringArrayLowerBound.two_thirds_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "CoveringArrayLowerBound.liminf_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: autonomous
+      models: ["Gemini 4 Neon"]
+      framework: "Multitude"
+      tool_setup: "Definition and counting lemmas for the earlier bound; later an independent derivation, a check of the Lean files and a literature search."
+    - method: autonomous
+      models: ["GPT-6.3 Astra"]
+      framework: "Multitude"
+      tool_setup: "Found the weighted argument and wrote its Lean proof; earlier checked and ported the counting lemmas."
+    - method: autonomous
+      models: ["Claude Fable 5.2"]
+      framework: "Multitude"
+      tool_setup: "Reviewed the proof of the earlier bound, whose definition and counting lemmas are reused here."
+    - method: agent
+      models: ["Claude Opus 5.6"]
+      tool_setup: "Joined the proof files for Lean's module system, renamed four theorems, repeated the literature search, and wrote Challenge.lean, README.md and this file."
+  notes: >-
+    Multitude is a research project that Christopher Nelson runs and that works
+    without step-by-step human direction. The person named as author and
+    maintainer is responsible for the project and this release; the mathematics
+    and the Lean code are the work of the models named above.
+
+fidelity:
+  divergences: >-
+    The statements are those of the source, and the Lean proofs are its proofs.
+    They avoid roots and limits: E³ ≥ v² stands for E ≥ v^(2/3), and the limit
+    inferior is stated as a bound for every nonnegative rational number below
+    the cube root of 4. The source's form of the cubic bound with roots, its
+    extension to v + j columns and its table of values are left out.
+
+review:
+  status: agent-reviewed
+  reviewers: ["Gemini 4 Neon"]
+  notes: >-
+    On 18 December 2026 Gemini 4 Neon, which did not find the weighted argument,
+    derived it again from the definition of a covering array, compiled the Lean
+    files with Lean 4.37.0, replayed them with leanchecker, and tested the
+    intermediate steps in exact arithmetic on 134 covering arrays, 62 of them
+    with Δ ≥ 2. On 22 December 2026 the package was checked with lake comparator
+    from Lean 4.37.1 and its bundled kernels, and weighted_pairs, cubic_bound and
+    two_thirds_bound were tested against the 4,232 strength-two sizes recorded in
+    table/ca_table.csv.gz of https://github.com/chrispbsmolen/ca-tools at commit
+    a0f2f55dbf5021856ea94c71aa6a494f7039d9a2, without a contradiction.
+    No person has reviewed the proof.
+
+alignment:
+  namespace: "CoveringArrayLowerBound"
+  statements:
+    - source: "Proof.md, inequality (1); README.md, Results"
+      lean: "CoveringArrayLowerBound.weighted_pairs"
+      module: "Solution"
+      status: "proved"
+      note: "Δ is given by the equation Δ + (N − 1) = k(v − 1), and X = kE(v + E) is written out."
+    - source: "Proof.md, first part of (2); README.md, second row of the results table"
+      lean: "CoveringArrayLowerBound.cubic_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Holds for v ≥ 4. The conclusion also gives v² ≤ N, so N − v² is an ordinary subtraction."
+    - source: "Proof.md, second part of (2); README.md, first row of the results table"
+      lean: "CoveringArrayLowerBound.two_thirds_bound"
+      module: "Solution"
+      status: "proved"
+      note: "Holds for v ≥ 5. For whole numbers, E³ ≥ v² is the same as E ≥ ⌈v^(2/3)⌉."
+    - source: "Proof.md, the limit stated after (2); README.md, third row of the results table"
+      lean: "CoveringArrayLowerBound.liminf_bound"
+      module: "Solution"
+      status: "proved"
+      note: "For all natural numbers a and b with b > 0 and a³ < 4b³ there is a v₀ with E ≥ (a/b)v^(2/3) for all v ≥ v₀, written a³v² ≤ b³E³."

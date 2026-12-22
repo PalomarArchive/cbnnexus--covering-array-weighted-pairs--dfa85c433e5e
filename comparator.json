@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CoveringArrayLowerBound.weighted_pairs",
+    "CoveringArrayLowerBound.cubic_bound",
+    "CoveringArrayLowerBound.two_thirds_bound",
+    "CoveringArrayLowerBound.liminf_bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
